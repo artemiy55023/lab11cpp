@@ -35,8 +35,13 @@ LinkList readListFromFile(string filename);
 void writeListToFile(LinkList list,string filename);
 
 LinkList sortCustomersAlphabetically(LinkList list);
+LinkList getCustomersByName(LinkList list, string name);
 LinkList getCustomersByCreditCardRange(LinkList list,size_t min_ccn, size_t max_ccn);
 LinkList getCustomersByAccountEnding(LinkList list, int account_ending);
+
+LinkList getCustomersByAddressSequence(LinkList list, string address_seq);
+LinkList getCustomerByCreditCard(LinkList list, size_t ccn);
+
 
 
 #endif //UNTITLED1_CUSTOMERSLIST_H

@@ -155,3 +155,35 @@ LinkList getCustomersByAccountEnding(LinkList list, int account_ending) {
     return newList;
 }
 
+LinkList getCustomersByName(LinkList list, string name) {
+    LinkList newList;
+    for (Node* current = list.head; current != nullptr; current = current->next) {
+        if (current->customer.getName() == name) {
+            newList.push_back(current->customer);
+        }
+    }
+    return newList;
+}
+
+
+LinkList getCustomersByAddressSequence(LinkList list, string address_seq) {
+    LinkList newList;
+    for (Node* current = list.head; current != nullptr; current = current->next) {
+        string currAddress = current->customer.getAddress();
+        if (currAddress.find(address_seq)) {
+            newList.push_back(current->customer);
+        }
+    }
+    return newList;
+}
+
+LinkList getCustomerByCreditCard(LinkList list, size_t ccn) {
+    LinkList newList;
+    for (Node* current = list.head; current != nullptr; current = current->next) {
+        if (current->customer.getCCN() == ccn) {
+            newList.push_back(current->customer);
+        }
+    }
+    return newList;
+}
+
